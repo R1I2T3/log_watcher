@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log watcher</title>
+    <style>
+        .body{
+            background-color: black;
+            color: white;
+            font-size: large;
+        }
+    </style>
+</head>
+<body class="body">
+    <h1>Log watcher</h1>
+    <pre id="log"></pre>
+    <script>
+        const socket = new WebSocket("ws://localhost:8000/logs");
+        socket.onmessage = function(event) {
+            const logElement = document.getElementById("log");
+            logElement.textContent += event.data + "\n";
+        };
+    </script>
+</body>
+</html>
